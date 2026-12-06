@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Dashboard | Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styleee.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Header -->
+ 
+ <header class="site-header">
+    <div class="brand">
+        <i data-lucide="book-open" class="logo"></i>
+        <span class="brand-title">Library Management System</span>
+    </div>
+
+    <nav class="nav">
+        <a href="member-dashboard.html" class="active">Member Dashboard</a>
+        <a href="borrow-history.html">Borrow History</a>
+        <button type="button" class="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+ </header>
+
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2 id="welcomeText">Welcome</h2>
+      <p class="tagline">Read • Borrow • Learn</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Member information -->
+    <section class="card">
+      <h3>Member Information</h3>
+      <div class="info-grid">
+        <p><span class="label">Name:</span> <span id="memberName"></span></p>
+        <p><span class="label">Member ID:</span> <span id="memberId"></span></p>
+        <p><span class="label">Email:</span> <span id="memberEmail"></span></p>
+      </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-number" id="totalCount">0</p>
+        <p class="stat-label">Total Borrowed</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-number" id="currentCount">0</p>
+        <p class="stat-label">Currently Borrowed</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-number" id="returnedCount">0</p>
+        <p class="stat-label">Returned</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-number red" id="overdueCount">0</p>
+        <p class="stat-label">Overdue</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-number red" id="totalFines">0 EGP</p>
+        <p class="stat-label">Estimated Fines</p>
+      </div>
+    </section>
+
+    <!-- Overdue warnings -->
+    <section class="card" id="warningCard">
+      <h3>Overdue Warnings</h3>
+      <div id="warningList"></div>
+    </section>
+
+    <!-- Current books preview -->
+    <section class="card">
+      <h3>Current Borrowed Books</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Due Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="previewBody"></tbody>
+        </table>
+      </div>
+      <a href="borrow-history.html" class="btn">View Full Borrow History</a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    Library Management System | Knowledge is the key
+  </footer>
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script>
+    checkLogin();
+</script>
+<script src="member-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My Libarary </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+   <header class="head">
+    <a href="index.html" class="brand">
+        <span class="brand-icon">R</span>
+        <span class="brand-name">READSPACE</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="catalog.html">Book Catalog</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <a class="dashboard-link" href="member-dashboard.html">
+         Dashboard
+        <span>→</span>
+    </a>
+   </header>
+
+  <main>
+    <section class="s1">
+      <div class="c">
+        <p class="p1">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h1>A quiet place for<br />great stories.</h1>
+        <p class="p2">Discover books that move you, challenge you, and stay with you long after the last page.</p>
+        <form class="search" action="catalog.html">
+          <input id="home-search" type="search" placeholder="Search by title, author, or category" />
+          <button type="submit">Search books</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section featured" aria-labelledby="featured-title">
+      <div class="section-heading">
+        <div><p class="p1">CURATED FOR YOU</p><h2 id="featured-title">Featured this month</h2></div>
+        <a href="catalog.html" class="text-link">View all books <span>→</span></a>
+      </div>
+      <div class="book-grid" id="featured-books"></div>
+    </section>
+    <section class="about-section" id="about">
+    <div class="about-heading">
+        <p class="p1">GET TO KNOW US</p>
+        <h2>About ReadSpace</h2>
+        <p>
+            ReadSpace is a library management platform designed to make
+            discovering, borrowing, and managing books easier and more organized.
+        </p>
+    </div>
+
+    <div class="about-grid">
+        <div class="about-card">
+            <h3>What We Offer</h3>
+            <p>Browse books, search your favorite titles, and request borrowing easily.</p>
+        </div>
+
+        <div class="about-card">
+            <h3>Why ReadSpace?</h3>
+            <p>Enjoy an easy-to-use platform with an organized catalog and member dashboard.</p>
+        </div>
+
+        <div class="about-card">
+            <h3>Our Services</h3>
+            <p>Track borrowing history, check due dates, and manage book returns.</p>
+        </div>
+
+        <div class="about-card">
+            <h3>Our Mission</h3>
+            <p>Making reading and library services more accessible and convenient for everyone.</p>
+        </div>
+     </div>
+    </section>
+
+    <section class="category-strip" id="about">
+      <div><p class="p1">BROWSE THE SHELVES</p><h2>A collection for every mood.</h2></div>
+      <div class="category-pills">
+        <a href="catalog.html?category=Fiction">Fiction</a><a href="catalog.html?category=History">History</a>
+        <a href="catalog.html?category=Science">Science</a><a href="catalog.html?category=Biography">Biography</a>
+      </div>
+    </section>
+
+  </main>
+  <footer>
+    <p>Made for curious minds.</p>
+  </footer>
+<script src="data.js"></script>
+<script src="app2.js"></script>
+</body>
+</html>

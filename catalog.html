@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Book Catalog |My Libarary </title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+<header class="head">
+    <a href="index.html" class="brand">
+        <span class="brand-icon">R</span>
+        <span class="brand-name">READSPACE</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="catalog.html">Book Catalog</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <a class="dashboard-link" href="member-dashboard.html">
+        Dashboard
+        <span>→</span>
+    </a>
+</header>
+
+  <main class="catalog-page">
+    <div class="page-intro">
+        <p class="p1">THE LIBRARY COLLECTION</p>
+        <h1>Find your next read.</h1>
+        <p>Search our shelves by title, author, or category.</p>
+    </div>
+    <section class="catalog-tools" aria-label="Catalog filters">
+      <label class="search-field">
+        <span aria-hidden="true">⌕</span>
+        <input id="catalog-search" type="search" placeholder="Search title, author, or category" />
+      </label>
+      <label class="select-field">Category <select id="category-filter"><option value="">All categories</option></select></label>
+      <p id="results-count" aria-live="polite"></p>
+    </section>
+
+    <section class="book-grid catalog-grid" id="catalog-books" aria-label="Books"></section>
+
+    <p id="empty-state" class="empty-state" hidden>No books match your search. Try another title, author, or category.</p>
+  </main>
+  <footer><p>Made for curious minds.</p></footer>
+  <script src="data.js"></script>
+  <script src="app2.js"></script>
+</body>
+</html>

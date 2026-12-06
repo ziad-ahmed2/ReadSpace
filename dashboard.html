@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html >
+<head>
+    <meta charset="UTF-8">
+    <title>ReadSpace / Return Book</title>
+    <link rel="stylesheet" href="nada.css">
+</head>
+<body>
+<header>
+    <div class="brand">
+        <h1>READSPACE</h1>
+        <p>LIBRARY MANAGEMENT SYSTEM</p>
+    </div>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="return.html">Return Book</a>
+        <button type="button" onclick="logout()" class="logout-btn">Logout</button>
+    </nav>
+</header>
+<main>
+
+    <h2>Librarian Dashboard</h2>
+    <p class="intro">Manage books, members and borrowing activities</p>
+    <section>
+        <h3>Manage Book Catalog</h3>
+        <input type="text" id="bookTitle" placeholder="Book Title">
+        <input type="number" id="bookCopies" placeholder="Available Copies">
+        <button onclick="addBook()">Add Book</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Book ID</th>
+                    <th>Book Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Available / Total</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="booksTable"></tbody>
+        </table>
+    </section>
+
+    <section>
+    <h3>Create Borrowing Request</h3>
+
+    <label>Choose Member</label>
+    <select id="requestMember"></select>
+    <label>Choose Book</label>
+    <select id="requestBook"></select>
+    <button onclick="addRequest()">Create Request</button>
+    <p id="requestMessage"></p>
+</section>
+    <section>
+        <h3>Borrowing Requests</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Member</th>
+                    <th>Book</th>
+                    <th>Request Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="requestsTable"></tbody>
+        </table>
+    </section>
+    <section>
+        <h3>Borrowing Records</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Loan ID</th>
+                    <th>Member</th>
+                    <th>Book</th>
+                    <th>Borrow Date</th>
+                    <th>Due Date</th>
+                    <th>Return Date</th>
+                    <th>Fine</th>
+                </tr>
+            </thead>
+            <tbody id="loansTable"></tbody>
+        </table>
+    </section>
+    <section>
+        <h3>Overdue Loans</h3>
+        <p id="overdueCount">Overdue Loans: 0</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Member</th>
+                    <th>Book</th>
+                    <th>Due Date</th>
+                    <th>Days Late</th>
+                    <th>Fine</th>
+                </tr>
+            </thead>
+            <tbody id="overdueTable"></tbody>
+        </table>
+        <h3>Member Notifications</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Member</th>
+                    <th>Notification</th>
+                </tr>
+            </thead>
+            <tbody id="notificationsTable"></tbody>
+        </table>
+    </section>
+    <section>
+        <h3>Manage Member Accounts</h3>
+     <table>
+         <thead>
+                <tr>
+                 <th>Member ID</th>
+                 <th>Member Name</th>
+                 <th>Email</th>
+                 <th>Account Status</th>
+                 <th>Action</th>
+                </tr>
+            </thead>
+         <tbody id="membersTable"></tbody>
+        </table>
+    </section>
+</main>
+<footer>
+    <h2>READSPACE</h2>
+    <p>A world of knowledge, one book at a time.</p>
+
+    <div class="footerlinks">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="return.html">Return Book</a>
+    </div>
+    <p class="copyright">
+         2026 ReadSpace Library | All Rights Reserved
+    </p>
+</footer>
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script>
+    checkAdmin();
+</script>
+<script src="nada.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ReadSpace / Return Book</title>
+    <link rel="stylesheet" href="nada.css">
+</head>
+<body>
+<header>
+    <div class="brand">
+   <h1>READSPACE</h1>
+    <p>LIBRARY MANAGEMENT SYSTEM</p>
+</div>
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="return.html">Return Book</a>
+</nav>
+</header>
+<main>
+    <h2>Return Book</h2>
+    <p class="intro">Search for a borrowing record and confirm the book return.</p>
+<section>
+     <h3>Find Borrowing Record</h3>
+  <label for="loanId">Loan ID</label>
+    <input type="number" id="loanId" placeholder="Enter Loan ID" min="1">
+   <button type="button" onclick="searchLoan()">Search</button>
+      <div id="loanDetails"></div>
+      <p id="returnMessage"></p>
+<button type="button" onclick="returnBook()">Confirm Return</button>
+</section>
+<section>
+<h3>Borrowing Records</h3>
+  <table>
+     <thead><tr><th>Loan ID</th><th>Member</th><th>Book</th><th>Borrow Date</th><th>Due Date</th><th>Return Date</th><th>Fine</th></tr></thead>
+      <tbody id="returnLoansTable"></tbody>
+</table>
+</section>
+</main>
+<footer>
+<h2>READSPACE</h2>
+     <p>A world of knowledge, one book at a time.</p>
+  <div class="footerlinks">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="return.html">Return Book</a>
+  </div>
+     <p class="copyright">© 2026 ReadSpace Library | All Rights Reserved</p>
+</footer>
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script>
+    checkAdmin();
+</script>
+<script src="nada.js"></script>
+</body>
+</html>

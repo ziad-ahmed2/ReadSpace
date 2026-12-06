@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borrow History | Library Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styleee.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  
+ <header class="site-header">
+    <div class="brand">
+        <i data-lucide="book-open" class="logo"></i>
+        <span class="brand-title">Library Management System</span>
+    </div>
+
+    <nav class="nav">
+        <a href="member-dashboard.html">Member Dashboard</a>
+        <a href="borrow-history.html" class="active">Borrow History</a>
+        <button type="button" class="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+ </header>
+
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>My Borrow History</h2>
+      <p class="tagline">Read • Borrow • Learn</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- FR14: current books -->
+    <section class="card">
+      <h3>Currently Borrowed Books</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Borrow Date</th>
+              <th>Due Date</th>
+              <th>Return Date</th>
+              <th>Status</th>
+              <th>Overdue Days</th>
+              <th>Fine</th>
+              <th>Book Availability</th>
+            </tr>
+          </thead>
+          <tbody id="currentBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FR13: returned books -->
+    <section class="card">
+      <h3>Returned Books</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Borrow Date</th>
+              <th>Due Date</th>
+              <th>Return Date</th>
+              <th>Status</th>
+              <th>Overdue Days</th>
+              <th>Fine</th>
+              <th>Book Availability</th>
+            </tr>
+          </thead>
+          <tbody id="returnedBody"></tbody>
+        </table>
+      </div>
+      <p class="note">
+        Books are marked as returned by the librarian only. Fine = late days × 5 EGP (no grace period).
+        Fines for books that are still borrowed are estimates until the book is returned.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    Library Management System | Knowledge is the key
+  </footer>
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script>
+    checkLogin();
+</script>
+<script src="borrow-history.js"></script>
+</body>
+</html>
